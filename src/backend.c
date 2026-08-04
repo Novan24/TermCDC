@@ -26,15 +26,14 @@ static int load_command(char *buf, size_t size)
 
 int main(void)
 {
-    FILE *dbg = fopen("/data/data/com.termux/files/home/.termcdc/backend.log", "a");
-if (dbg)
-{
-    fprintf(dbg, "Backend started\n");
-    fclose(dbg);
-}
-
-    printf("Backend started\n");
     char cmd[256];
+    
+    FILE *f = fopen(CONFIG_DIR "/backend.log", "a");
+if (f)
+{
+    fprintf(f, "Backend started\n");
+    fclose(f);
+}
 
     if (load_command(cmd, sizeof(cmd)) != 0)
     {
